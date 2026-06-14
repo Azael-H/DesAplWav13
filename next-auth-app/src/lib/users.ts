@@ -9,7 +9,12 @@ export interface User {
   createdAt: string;
 }
 
-const DB_PATH = path.join(process.cwd(), "data", "users.json");
+// En Vercel el filesystem es de solo lectura; usamos /tmp para escritura.
+// En local usamos la carpeta data/ del proyecto.
+const DB_PATH =
+  process.env.NODE_ENV === "production"
+    ? "/tmp/users.json"
+    : path.join(process.cwd(), "data", "users.json");
 
 export function getUsers(): User[] {
   try {
